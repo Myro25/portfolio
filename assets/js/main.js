@@ -474,3 +474,6 @@ function countAll(){
     (function tick(t){ const k=Math.min(1,Math.max(0,(t-t0)/dur)), e=1-Math.pow(1-k,4); el.textContent=Math.round(to*e); if(k<1) requestAnimationFrame(tick); })(t0);
   });
 }
+
+/* ---------- année du pied de page, toujours à jour ---------- */
+{ const y=document.getElementById("year"); if(y) y.textContent=new Date().getFullYear(); }
