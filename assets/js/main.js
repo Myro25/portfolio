@@ -417,11 +417,14 @@ if(G){
     gsap.fromTo('#stage',{scale:.45, rotateX:25, opacity:.2},{scale:1, rotateX:0, opacity:1, ease:'none', scrollTrigger:{trigger:'#stage', start:'top bottom', end:'top 25%', scrub:1}});
     ScrollTrigger.create({trigger:'#stage', start:'top 60%', once:true, onEnter:()=>{ target=snap(target)-360; lastInteract=performance.now(); }});
 
-    // 4. méthode : défilement horizontal
-    if(innerWidth>700){
+    // 4. méthode : défilement horizontal, sur tous les écrans.
+    // La section reste épinglée assez longtemps pour qu'un scroll rapide ne la saute pas,
+    // et l'animation suit le scroll presque sans retard.
+    {
       const hs=document.getElementById('hscroll');
-      const dist=()=>hs.scrollWidth-innerWidth;
-      gsap.to(hs,{x:()=>-dist(), ease:'none', scrollTrigger:{trigger:'#methode', start:'top top', end:()=>'+='+dist(), pin:true, scrub:1, invalidateOnRefresh:true, refreshPriority:3}});
+      const dist=()=>Math.max(0, hs.scrollWidth-document.documentElement.clientWidth);
+      const span=()=>Math.max(dist()*1.6, innerHeight*1.4);
+      gsap.to(hs,{x:()=>-dist(), ease:'none', scrollTrigger:{trigger:'#methode', start:'top top', end:()=>'+='+span(), pin:true, scrub:.35, anticipatePin:1, invalidateOnRefresh:true, refreshPriority:3}});
     }
 
     // 5. parcours : la carte se pose
@@ -440,6 +443,8 @@ if(G){
   // les scènes épinglées sont calculées dans l'ordre de la page, de haut en bas
   ScrollTrigger.sort();
   ScrollTrigger.refresh();
+  // recalcule une fois tout chargé (polices, images), sinon les longueurs peuvent être fausses
+  addEventListener('load',()=>ScrollTrigger.refresh());
 
   function settle(){
     if(settled) return; settled=true;

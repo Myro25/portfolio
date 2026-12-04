@@ -189,7 +189,7 @@ html:not(.cine) .mcard h3{font-size:1.6rem}
 .foot-links{display:flex; gap:18px; flex-wrap:wrap}
 .foot-links a:hover{color:var(--ink)}
 @media (max-width:520px){ .social{min-width:0; width:100%} }
-@media (max-width:700px){ .hscroll{flex-direction:column; width:auto!important; padding-inline:var(--gl) var(--gr)} .mcard{width:100%!important; aspect-ratio:auto; min-height:220px} }
+@media (max-width:700px){ html:not(.cine) .hscroll{flex-direction:column; width:auto!important; padding-inline:var(--gl) var(--gr)} html:not(.cine) .mcard{width:100%!important; aspect-ratio:auto; min-height:220px} .cine .mcard{width:82vw; min-height:min(380px,60vh)} .cine .hscroll{gap:14px} }
 
 /* ===== 5. parcours ===== */
 .tl{max-width:880px; margin-inline:auto; border-radius:32px; padding:clamp(14px,2vw,22px) clamp(20px,3.4vw,40px) clamp(20px,2.6vw,30px)}
