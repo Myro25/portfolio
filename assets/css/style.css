@@ -319,7 +319,7 @@ footer{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; pa
 .sc-tree .nt-side b{font-size:.66rem; margin-bottom:2px}
 .sc-tree .nt-side span{padding:3px 6px; border-radius:5px; color:var(--muted)}
 .sc-tree .nt-side span.in{margin-left:10px; border-left:1.5px solid #D9517F55; border-radius:0 5px 5px 0}
-.sc-tree .nt-side span.on{background:#D9517F; color:#fff}
+.sc-tree .nt-side span.on{background:#A8325C; color:#fff}
 .sc-tree .nt-page{padding:12px 10px; display:flex; flex-direction:column; gap:7px}
 .sc-tree .nt-t{font-size:.78rem; font-weight:800; letter-spacing:-.02em}
 .sc-tree .ck{display:flex; align-items:center; gap:6px}
@@ -378,3 +378,5 @@ footer{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; pa
 html, body{overflow-x:clip}
 main{overflow-x:clip}
 @media (max-width:600px){ .ghost{font-size:clamp(4rem,22vw,7rem)} }
+/* points de l'anneau : zone tactile plus grande, point visible inchangé */
+.dots button{box-sizing:content-box; padding:9px 8px; background-clip:content-box}

@@ -117,36 +117,36 @@ const CATS={
 function catBadge(p){ const c=CATS[p.sector]; return `<span class="cat" style="--cc:${c.color}"><svg viewBox="0 0 24 24" aria-hidden="true">${c.icon}</svg>${c.label}</span>`; }
 function mock(p){
   const t=p.title;
-  if(t==='Grâce & Mila') return `<div class="mock sc-data" style="background:${p.bg}">
+  if(t==='Grâce & Mila') return `<div aria-hidden="true" class="mock sc-data" style="background:${p.bg}">
     <div class="ph"><div class="ph-top"></div>
       <div class="feed"><i></i><i></i><i></i><i></i></div></div>
     <div class="dstat"><b>666 477</b><span>sessions</span>
       <svg viewBox="0 0 120 40" aria-hidden="true"><path d="M2 34 L22 28 L40 31 L60 18 L80 22 L100 9 L118 12" fill="none" stroke="${p.accent}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     <div class="dtag">North Star</div></div>`;
-  if(t==='LeBonPlein') return `<div class="mock sc-car" style="background:${p.bg}">
+  if(t==='LeBonPlein') return `<div aria-hidden="true" class="mock sc-car" style="background:${p.bg}">
     <div class="br"><div class="br-bar"><i></i><i></i><i></i><span>annonce · occasion</span></div>
       <div class="br-body">
         <svg class="car" viewBox="0 0 160 70" aria-hidden="true"><path d="M10 50 L18 34 Q22 26 32 25 L58 24 L76 12 Q82 8 92 8 L118 8 Q128 8 134 16 L146 30 Q154 32 154 42 L154 50 Z" fill="#1D1A33" opacity=".85"/><circle cx="40" cy="52" r="11" fill="#1D1A33"/><circle cx="40" cy="52" r="5" fill="#fff"/><circle cx="124" cy="52" r="11" fill="#1D1A33"/><circle cx="124" cy="52" r="5" fill="#fff"/><path d="M82 13 L116 13 L130 28 L74 28 Z" fill="#fff" opacity=".7"/></svg>
         <div class="grade"><span class="g on">B</span><div class="scale"><i>A</i><i class="on">B</i><i>C</i><i>D</i><i>E</i></div></div>
       </div></div></div>`;
-  if(t==='Haltère Ego') return `<div class="mock sc-gym" style="background:${p.bg}">
+  if(t==='Haltère Ego') return `<div aria-hidden="true" class="mock sc-gym" style="background:${p.bg}">
     <div class="ph"><div class="gy-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg><span>Séance du jour</span></div>
       <div class="set"><span>Squat</span><b>4 × 6</b></div><div class="set"><span>Développé</span><b>4 × 8</b></div><div class="set"><span>Rowing</span><b>3 × 10</b></div>
       <div class="prog"><i style="height:30%"></i><i style="height:45%"></i><i style="height:42%"></i><i style="height:60%"></i><i style="height:72%"></i><i class="on" style="height:88%"></i></div></div></div>`;
-  if(t==='Vitalis') return `<div class="mock sc-chat" style="background:${p.bg}">
+  if(t==='Vitalis') return `<div aria-hidden="true" class="mock sc-chat" style="background:${p.bg}">
     <div class="chat">
       <div class="msg bot"><span class="av">V</span><p>Ça fait un moment, tout va bien ?</p></div>
       <div class="msg me"><p>Pas trop le temps en ce moment…</p></div>
       <div class="msg bot"><span class="av">V</span><p>Je te propose une version courte ?</p></div>
       <div class="typing"><i></i><i></i><i></i></div>
     </div></div>`;
-  return `<div class="mock sc-tree" style="background:${p.bg}">
+  return `<div aria-hidden="true" class="mock sc-tree" style="background:${p.bg}">
     <div class="nt"><div class="nt-side"><b>Espace</b><span>Accueil</span><span class="on">Bien démarrer</span><span class="in">Guides</span><span class="in">Templates</span><span>Projets</span></div>
       <div class="nt-page"><div class="nt-t">Bien démarrer</div><div class="ck on"><i></i><span></span></div><div class="ck on"><i></i><span></span></div><div class="ck"><i></i><span></span></div></div></div></div>`;
 }
 const stage=document.getElementById('stage'), ring=document.getElementById('ring');
 ring.innerHTML=projects.map((p,i)=>`
-  <button class="card" type="button" data-i="${i}" aria-label="Ouvrir le projet : ${p.title}">
+  <button class="card" type="button" data-i="${i}">
     <div class="face front">
       ${mock(p)}
       ${catBadge(p)}

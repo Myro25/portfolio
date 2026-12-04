@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Carte d'aperçu</title>
+<!-- Source de assets/og-image.png (aperçu LinkedIn, 1200 × 630). Rendu avec Chrome sans interface. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<style>
+  *{box-sizing:border-box; margin:0}
+  html,body{width:1200px; height:630px; overflow:hidden}
+  body{font-family:"Plus Jakarta Sans", Helvetica, Arial, sans-serif; color:#1D1A33; background:#F6F2EE; position:relative}
+  .blob{position:absolute; border-radius:50%; filter:blur(70px); opacity:.85}
+  .card{position:absolute; inset:48px; border-radius:44px; background:#FFFFFF73; border:1.5px solid #FFFFFFCC; box-shadow:0 40px 80px -40px #1D1A3366; padding:64px 72px; display:flex; flex-direction:column; justify-content:space-between}
+  .pill{display:inline-flex; align-items:center; gap:10px; align-self:flex-start; font-size:22px; font-weight:600; padding:10px 20px; border-radius:999px; background:#FFFFFFB3; border:1px solid #FFFFFF}
+  .pill i{width:10px; height:10px; border-radius:50%; background:#2BB673; box-shadow:0 0 0 5px #2BB67326}
+  h1{font-size:118px; font-weight:800; letter-spacing:-6px; line-height:.9; margin-top:26px}
+  .grad{background:linear-gradient(100deg,#FF7A59 0%,#E0569B 50%,#7B5CE6 100%); -webkit-background-clip:text; background-clip:text; color:transparent}
+  .role{font-size:36px; font-weight:600; margin-top:18px}
+  .row{display:flex; gap:16px}
+  .q{display:flex; align-items:center; gap:14px; padding:16px 22px; border-radius:22px; background:#FFFFFFB3; border:1px solid #FFFFFF; font-size:22px}
+  .q b{font-size:30px; font-weight:800; letter-spacing:-1px}
+  .ic{width:44px; height:44px; border-radius:14px}
+</style>
+</head>
+<body>
+  <div class="blob" style="width:620px;height:620px;left:-160px;top:-220px;background:#FF9F80"></div>
+  <div class="blob" style="width:640px;height:640px;right:-200px;top:-120px;background:#8FD3C8"></div>
+  <div class="blob" style="width:520px;height:520px;left:300px;bottom:-320px;background:#FFD08A"></div>
+  <div class="blob" style="width:460px;height:460px;right:120px;bottom:-280px;background:#C9B6F2"></div>
+  <div class="card">
+    <div>
+      <span class="pill"><i></i>Disponible pour une alternance · Île-de-France</span>
+      <h1>Yanis <span class="grad">Abbar.</span></h1>
+      <p class="role">Product Manager / Product Owner</p>
+    </div>
+    <div class="row">
+      <div class="q"><span class="ic" style="background:linear-gradient(145deg,#FFD3C2,#FF9F80)"></span><b>3 ans</b> d'alternance</div>
+      <div class="q"><span class="ic" style="background:linear-gradient(145deg,#D8F1EC,#8FD3C8)"></span><b class="grad">Tech + Produit</b></div>
+      <div class="q"><span class="ic" style="background:linear-gradient(145deg,#ECE4FF,#C9B6F2)"></span><b>Data</b></div>
+    </div>
+  </div>
+</body>
+</html>
