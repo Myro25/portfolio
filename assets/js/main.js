@@ -422,7 +422,7 @@ if(G){
     // et l'animation suit le scroll presque sans retard.
     {
       const hs=document.getElementById('hscroll');
-      const dist=()=>Math.max(0, hs.scrollWidth-document.documentElement.clientWidth);
+      const dist=()=>Math.max(0, hs.scrollWidth-hs.parentElement.clientWidth);   // largeur réelle de la bande (qui a une marge sur les côtés)
       const span=()=>Math.max(dist()*1.6, innerHeight*1.4);
       gsap.to(hs,{x:()=>-dist(), ease:'none', scrollTrigger:{trigger:'#methode', start:'top top', end:()=>'+='+span(), pin:true, scrub:.35, anticipatePin:1, invalidateOnRefresh:true, refreshPriority:3}});
     }
