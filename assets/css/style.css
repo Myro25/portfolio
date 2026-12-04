@@ -373,3 +373,7 @@ footer{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; pa
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important; transition:none!important}
 }
+
+/* rien ne doit dépasser sur les côtés (mots géants, cartes qui zooment), sans gêner les sections épinglées */
+html, body{overflow-x:clip}
+main{overflow-x:clip}
